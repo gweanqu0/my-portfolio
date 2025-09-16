@@ -15,8 +15,11 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - name: Build image 
-      run: docker build -t gweanqu0/myresume .
+      run: |
+             docker build -t gweanqu0/myresume:${{github.run_number}}
+             docker build -t gweanqu0/myresume . 
     - name: push image
       run: |
        docker login -u gweanqu0 -p ${{secrets.REGISTRY_PASS}}
-       docker push gweanqu0/myresume
+       docker push gweanqu0/myresume:${{github.run_number}}
+       docker push gweanqu0/myresume .
