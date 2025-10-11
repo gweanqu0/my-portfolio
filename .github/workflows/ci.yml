@@ -22,3 +22,15 @@ jobs:
           echo "${{ secrets.REGISTRY_PASS }}" | docker login -u gweanqu0 --password-stdin
           docker push gweanqu0/myresume:${{ github.run_number }}
           docker push gweanqu0/myresume:latest
+
+      - name: Deploy to EC2
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            docker pull gweanqu0/myresume:latest
+            docker stop myresume || true
+            docker rm myresume || true
+            docker run -d --name myresume -p 8080:5001 gweanqu0/myresume:${{ github.run_number }}
