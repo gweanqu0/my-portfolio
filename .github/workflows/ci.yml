@@ -18,8 +18,8 @@ jobs:
       run: |
        docker build -t gweanqu0/myresume:${{github.run_number}} .
        docker build -t gweanqu0/myresume . 
-    - name: push image
+    - name: Push Docker image
       run: |
-       docker login -u gweanqu0 -P ${{secrets.REGISTRY_PASS}}
-       docker push gweanqu0/myresume:${{github.run_number}}
-       docker push gweanqu0/myresume 
+       echo "${{ secrets.REGISTRY_PASS }}" | docker login -u gweanqu0 --password-stdin
+       docker push gweanqu0/myresume:${{ github.run_number }}
+       docker push gweanqu0/myresume:latest
