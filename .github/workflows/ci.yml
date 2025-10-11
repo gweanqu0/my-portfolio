@@ -20,6 +20,6 @@ jobs:
        docker build -t gweanqu0/myresume . 
     - name: push image
       run: |
-       docker login -u gweanqu0 -p ${{secrets.REGISTRY_PASS}}
+       docker login -u gweanqu0 -P ${{secrets.REGISTRY_PASS}}
        docker push gweanqu0/myresume:${{github.run_number}}
        docker push gweanqu0/myresume 
