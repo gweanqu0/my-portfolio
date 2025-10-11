@@ -33,4 +33,4 @@ jobs:
             docker pull gweanqu0/myresume:latest
             docker stop myresume || true
             docker rm myresume || true
-            docker run -d --name myresume -p 8080:5001 gweanqu0/myresume:${{ github.run_number }}
+            docker run -d --name myresume -p 8085:5001 gweanqu0/myresume:${{ github.run_number }}
